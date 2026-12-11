@@ -1,6 +1,6 @@
 # Secret Message Encoder
 
-A covert timing channel: it hides a secret message in the gaps between network packets, then shapes those gaps to look like real Skype traffic so an observer can't easily tell a message is there. Final project for ECS 132 (Probability and Statistical Modeling for Computer Science) at UC Davis, Spring 2025.
+A covert timing channel: it hides a secret message in the gaps between network packets, then tries to shape those gaps to look like real Skype traffic so an observer can't easily tell a message is there. Final project for ECS 132 (Probability and Statistical Modeling for Computer Science) at UC Davis, Spring 2025.
 
 ![Inter-packet delay histograms: real Skype traffic, the naive two-delay encoding, and the percentile encoding that resembles real traffic](docs/delay-histograms.png)
 
@@ -30,6 +30,14 @@ Alice buffers *i* packets before she starts, in a buffer that holds *B* = 20, an
 
 Longer messages fail far more often, and under uniform timing almost every failure is a buffer overflow. The full tables for every *i* are in the notebook.
 
+## Is it detectable?
+
+Section 6 compared the covert stream with real traffic using a Q-Q plot and the cumulative distribution (CDF) of the delays. The tested stream used the median-split scheme from Section 4.5, not the percentile scheme.
+
+![CDF of inter-packet delays: the covert stream tracks real traffic up to about 0.1 s, then its tail stretches to 0.73 s while real traffic stops near 0.35 s](docs/cdf-baseline-vs-covert.png)
+
+The two streams match closely for the shortest 60% or so of delays. Above about 0.1 s they split: the covert stream's longest gaps reach 0.73 s, roughly twice the 0.35 s maximum in real traffic. An observer looking at the slow end of the distribution could tell them apart. The percentile scheme was designed to fix this by drawing every delay from the range real traffic actually uses, but it wasn't put through the same test.
+
 ## Run it
 
 **Notebook:** open `ECS132_Project_Spring_2025.ipynb` in Jupyter or VS Code and run the cells from top to bottom. You need `numpy`, `pandas`, `matplotlib` and `statsmodels`.
@@ -51,4 +59,4 @@ python "Project FIles/real_implementation_code.py"
 | `Data/Traffic_data_orig.csv` | Baseline Skype packet timestamps |
 | `Data/` (other files) | Course datasets that ship with the assignment; the project does not use them |
 | `Figures/` | Course diagrams from the assignment; a few appear in the notebook's background sections |
-| `docs/` | The README image |
+| `docs/` | Images used in this README |
